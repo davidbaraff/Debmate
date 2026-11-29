@@ -232,7 +232,7 @@ public struct MultipleChoiceAlertView : View {
         }
 
         Task {
-            try await Task.sleep(seconds: 0.2)
+            try? await Task.sleep(seconds: 0.2)
             onChoice(value)
         }
     }

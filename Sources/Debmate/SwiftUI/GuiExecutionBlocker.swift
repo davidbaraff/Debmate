@@ -120,7 +120,7 @@ public class GUIExecutionBlocker : ObservableObject {
         
 
         Task {
-            try await Task.sleep(seconds: showAfter)
+            try? await Task.sleep(seconds: showAfter)
             await MainActor.run {
                 if state.requestID == self.requestID && self.active {
                     self.visible = true

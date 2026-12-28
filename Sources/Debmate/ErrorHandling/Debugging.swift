@@ -68,6 +68,10 @@ public func addressInHex<T : AnyObject>(_ obj: T) -> String {
 ///
 /// Find the mobile provisioning file and checks the aps-environment key.
 public func apnsSandboxMode() -> Bool {
+    #if targetEnvironment(simulator)
+    // Simulators have no provisioning file, and their pushes always go through Apple's sandbox.
+    return true
+    #else
     guard let fileName = Bundle.main.path(forResource: "embedded", ofType: "mobileprovision") else {
         /* Bundles from the App Store don't keep the mobile previsioning file around. */
         return false
@@ -86,5 +90,6 @@ public func apnsSandboxMode() -> Bool {
     
     // more correct:
     return cleared.contains("<key>aps-environment</key><string>development</string>")
+    #endif
 }
 
